@@ -60,4 +60,68 @@ public class LoginTest {
 
     }
 
+    // VG TEST 1
+    @Test
+    void wrongUsernameTest() {
+
+        driver.findElement(By.id("user-name"))
+                .sendKeys("wrong_user");
+
+        logger.info("entered username: wrong_user");
+
+
+        driver.findElement(By.id("password"))
+                .sendKeys("secret_sauce");
+
+        logger.info("entered password: wrong_password ");
+
+
+        driver.findElement(By.id("login-button"))
+                .click();
+
+        logger.info("pressed: login button");
+
+
+        String errorMessage =
+                driver.findElement(By.cssSelector("h3[data-test='error']"))
+                        .getText();
+
+        assertTrue(errorMessage.contains("Username and password do not match"));
+        logger.info( errorMessage);
+        logger.info("Invalid username test failed successfully: Error message shown");
+
+    }
+
+    // VG TEST 2
+    @Test
+    void wrongPasswordTest() {
+
+        driver.findElement(By.id("user-name"))
+                .sendKeys("standard_user");
+
+        logger.info("entered username: standard_user");
+
+
+        driver.findElement(By.id("password"))
+                .sendKeys("wrong_password");
+
+        logger.info("entered password: wrong_password ");
+
+
+        driver.findElement(By.id("login-button"))
+                .click();
+
+        logger.info("pressed: login button");
+
+
+        String errorMessage =
+                driver.findElement(By.cssSelector("h3[data-test='error']"))
+                        .getText();
+
+        assertTrue(errorMessage.contains("Username and password do not match"));
+        logger.info( errorMessage);
+        logger.info("Invalid password test failed successfully: Error message shown ");
+
+    }
+
 }
